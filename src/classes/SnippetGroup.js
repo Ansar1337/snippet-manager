@@ -2,12 +2,12 @@ import {Snippet} from "./Snippet.js";
 
 export class SnippetGroup {
     __name__;
-    __snippetsArray__;
+    __snippetsArray__ = [];
 
 
     constructor(name, snippetsArray = []) {
         this.name = name;
-        snippetsArray.forEach(this.addSnippet);
+        snippetsArray.forEach((item) => this.addSnippet(item));
     }
 
     get name() {
