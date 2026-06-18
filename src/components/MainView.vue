@@ -1,8 +1,24 @@
 <script setup>
+import {SnippetGroup} from "../classes/SnippetGroup.js";
+import {ref} from "vue";
 
+const snippetGroups = defineModel();
+const groupsCounter = ref(snippetGroups.value.length);
+
+function createSnippetGroup() {
+  const snippetGroup = new SnippetGroup(`New Group ${groupsCounter.value++}`);
+
+  snippetGroups.value.push(snippetGroup);
+}
+
+function deleteSnippetGroup(key) {
+  snippetGroups.value.splice(key, 1);
+}
 </script>
 
 <template>
+  {{ snippetGroups }}
+
   <div class="snippet-container">
 
     <div class="snippet-header">
@@ -10,26 +26,25 @@
 
       <button class="btn-close">X</button>
     </div>
-
-    <div class="snippet-group">
-      <div class="snippet-item">
-        <span>Группа1</span>
-        <button class="btn-close">X</button>
+    <div class="snippet-group-container">
+      <div class="snippet-group" v-for="(item,key) in snippetGroups" :key="key">
+        <span>{{ item.name }}</span>
+        <button class="btn-close" @click="deleteSnippetGroup(key)">X</button>
       </div>
 
-      <div class="snippet-item">
-        <span>Новоя группа</span>
-        <button class="btn-close">X</button>
-      </div>
+      <!--      <div class="snippet-item">-->
+      <!--        <span>Новоя группа</span>-->
+      <!--        <button class="btn-close">X</button>-->
+      <!--      </div>-->
 
-      <div class="snippet-item">
-        <span>Новоя группа тест</span>
-        <button class="btn-close">X</button>
-      </div>
+      <!--      <div class="snippet-item">-->
+      <!--        <span>Новоя группа тест</span>-->
+      <!--        <button class="btn-close">X</button>-->
+      <!--      </div>-->
     </div>
 
     <div class="controls">
-      <button class="btn-create">Создать</button>
+      <button class="btn-create" @click="createSnippetGroup">Создать</button>
 
       <div class="utils">
         <button class="btn-util">Экспорт</button>
@@ -57,7 +72,7 @@
   gap: 5px;
 }
 
-.snippet-group {
+.snippet-group-container {
   /* padding: 50px 50px;*/
   display: flex;
   flex-direction: column;
@@ -65,8 +80,12 @@
   font-size: 15px;
 }
 
-.snippet-item {
+.snippet-group {
   display: flex;
+}
+
+.snippet-group span {
+  cursor: pointer;
 }
 
 .controls {
