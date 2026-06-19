@@ -1,9 +1,16 @@
 <script setup>
 import {SnippetGroup} from "../classes/SnippetGroup.js";
-import {ref} from "vue";
+import {computed, ref} from "vue";
 
 const snippetGroups = defineModel();
 const groupsCounter = ref(snippetGroups.value.length);
+const searchQuery = ref("");
+
+const filteredGroups = computed(() =>
+    snippetGroups.value.filter(item =>
+        item.name.toLowerCase().includes(searchQuery.value.toLowerCase())
+    )
+);
 
 function createSnippetGroup() {
   const snippetGroup = new SnippetGroup(`New Group ${groupsCounter.value++}`);
@@ -14,6 +21,10 @@ function createSnippetGroup() {
 function deleteSnippetGroup(key) {
   snippetGroups.value.splice(key, 1);
 }
+
+function clearSearch() {
+  searchQuery.value = "";
+}
 </script>
 
 <template>
@@ -22,25 +33,15 @@ function deleteSnippetGroup(key) {
   <div class="snippet-container">
 
     <div class="snippet-header">
-      <input type="text" name="Поиск" placeholder="Поиск...">
+      <input type="text" name="Поиск" placeholder="Поиск..." v-model="searchQuery">
 
-      <button class="btn-close">X</button>
+      <button class="btn-close" @click="clearSearch">X</button>
     </div>
     <div class="snippet-group-container">
-      <div class="snippet-group" v-for="(item,key) in snippetGroups" :key="key">
+      <div class="snippet-group" v-for="(item,key) in filteredGroups" :key="key">
         <span>{{ item.name }}</span>
         <button class="btn-close" @click="deleteSnippetGroup(key)">X</button>
       </div>
-
-      <!--      <div class="snippet-item">-->
-      <!--        <span>Новоя группа</span>-->
-      <!--        <button class="btn-close">X</button>-->
-      <!--      </div>-->
-
-      <!--      <div class="snippet-item">-->
-      <!--        <span>Новоя группа тест</span>-->
-      <!--        <button class="btn-close">X</button>-->
-      <!--      </div>-->
     </div>
 
     <div class="controls">
