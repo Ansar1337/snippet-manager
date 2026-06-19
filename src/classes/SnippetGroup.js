@@ -1,4 +1,5 @@
 import {Snippet} from "./Snippet.js";
+import {toRaw} from "vue";
 
 export class SnippetGroup {
     __name__;
@@ -32,5 +33,12 @@ export class SnippetGroup {
 
     deleteSnippet(index) {
         this.__snippetsArray__.splice(index, 1);
+    }
+
+    toJSON() {
+        return {
+            name: this.__name__,
+            snippets: toRaw(this.__snippetsArray__).map(s => s.toJSON())
+        };
     }
 }

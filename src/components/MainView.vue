@@ -25,6 +25,19 @@ function deleteSnippetGroup(key) {
 function clearSearch() {
   searchQuery.value = "";
 }
+
+function exportGroups() {
+  const json = JSON.stringify(snippetGroups.value.map(g => g.toJSON()), null, 2);
+  const blob = new Blob([json], {type: 'application/json'});
+  const url = URL.createObjectURL(blob);
+
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'snippet-groups.json';
+  a.click();
+
+  URL.revokeObjectURL(url);
+}
 </script>
 
 <template>
@@ -48,7 +61,7 @@ function clearSearch() {
       <button class="btn-create" @click="createSnippetGroup">Создать</button>
 
       <div class="utils">
-        <button class="btn-util">Экспорт</button>
+        <button class="btn-util" @click="exportGroups">Экспорт</button>
         <button class="btn-util">Импорт</button>
       </div>
 
