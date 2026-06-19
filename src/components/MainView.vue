@@ -8,7 +8,14 @@ const searchQuery = ref("");
 
 const filteredGroups = computed(() =>
     snippetGroups.value.filter(item =>
-        item.name.toLowerCase().includes(searchQuery.value.toLowerCase())
+        item.name
+            .replace(" ", "")
+            .toLowerCase()
+            .includes(
+                searchQuery.value.toString()
+                    .replace(" ", "")
+                    .toLowerCase()
+            )
     )
 );
 
@@ -27,7 +34,7 @@ function clearSearch() {
 }
 
 function exportGroups() {
-  const json = JSON.stringify(snippetGroups.value.map(g => g.toJSON()), null, 2);
+  const json = JSON.stringify(snippetGroups.value.map(g => g.exportData()), null, 2);
   const blob = new Blob([json], {type: 'application/json'});
   const url = URL.createObjectURL(blob);
 
@@ -37,6 +44,28 @@ function exportGroups() {
   a.click();
 
   URL.revokeObjectURL(url);
+}
+
+function importGroups() {
+  const input = document.createElement('input');
+  input.type = "file";
+  input.accept = ".json";
+
+  input.onchange = (e) => {
+    const file = e.target.files[0];
+    if (!file) {
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const parsed = JSON.parse(e.target.result);
+      snippetGroups.value = parsed.map(g => SnippetGroup.importJSON(g));
+      groupsCounter.value = snippetGroups.value.length;
+    };
+    reader.readAsText(file);
+  };
+
+  input.click();
 }
 </script>
 
@@ -62,7 +91,7 @@ function exportGroups() {
 
       <div class="utils">
         <button class="btn-util" @click="exportGroups">Экспорт</button>
-        <button class="btn-util">Импорт</button>
+        <button class="btn-util" @click="importGroups">Импорт</button>
       </div>
 
     </div>

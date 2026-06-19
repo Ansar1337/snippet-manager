@@ -38,12 +38,16 @@ export class Snippet {
         this.__content__ = value;
     }
 
-    toJSON() {
+    exportData() {
         return {
             name: this.__name__,
             tags: [...this.__tags__],
             content: this.__content__
         };
+    }
+
+    static importJSON(data) {
+        return new Snippet(data.name, data.tags, data.content);
     }
 
 }

@@ -35,10 +35,15 @@ export class SnippetGroup {
         this.__snippetsArray__.splice(index, 1);
     }
 
-    toJSON() {
+    exportData() {
         return {
             name: this.__name__,
-            snippets: toRaw(this.__snippetsArray__).map(s => s.toJSON())
+            snippets: (this.__snippetsArray__).map(s => s.exportData())
         };
+    }
+
+    static importJSON(data) {
+        const snippets = data.snippets.map(s => Snippet.importJSON(s));
+        return new SnippetGroup(data.name, snippets);
     }
 }
