@@ -1,6 +1,7 @@
 <script setup>
 import {SnippetGroup} from "../classes/SnippetGroup.js";
 import {computed, ref} from "vue";
+import router from "../router/router.js";
 
 const snippetGroups = defineModel();
 const groupsCounter = ref(snippetGroups.value.length);
@@ -81,7 +82,7 @@ function importGroups() {
     </div>
     <div class="snippet-group-container">
       <div class="snippet-group" v-for="(item,key) in filteredGroups" :key="key">
-        <span>{{ item.name }}</span>
+        <span @click="router.push({name: 'Snippets View', params: {snippetGroupId:key}})">{{ item.name }}</span>
         <button class="btn-close" @click="deleteSnippetGroup(key)">X</button>
       </div>
     </div>
