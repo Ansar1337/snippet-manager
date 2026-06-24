@@ -9,7 +9,7 @@ const searchQuery = ref("");
 const filteredGroups = computed(() =>
     snippetGroups.value.filter(item =>
         item.name
-            .replace(" ", "")
+            .replaceAll(" ", "")
             .toLowerCase()
             .includes(
                 searchQuery.value.toString()
