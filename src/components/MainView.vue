@@ -1,6 +1,7 @@
 <script setup>
 import {SnippetGroup} from "../classes/SnippetGroup.js";
 import {computed, ref} from "vue";
+import router from "../router/router.js";
 
 const snippetGroups = defineModel();
 const groupsCounter = ref(snippetGroups.value.length);
@@ -81,7 +82,7 @@ function importGroups() {
     </div>
     <div class="snippet-group-container">
       <div class="snippet-group" v-for="(item,key) in filteredGroups" :key="key">
-        <span>{{ item.name }}</span>
+        <span @click="router.push({name: 'Snippets View', params: {snippetGroupId:key}})">{{ item.name }}</span>
         <button class="btn-close" @click="deleteSnippetGroup(key)">X</button>
       </div>
     </div>
@@ -103,39 +104,63 @@ function importGroups() {
   display: flex;
   flex-direction: column;
   margin: auto;
-  border: 2px solid;
-  width: 300px;
-  gap: 10px;
-  padding: 10px;
+  background-color: #1e2130;
+  border: 1px solid #2a2e42;
+  border-radius: 8px;
+  width: 320px;
+  gap: 12px;
+  padding: 16px;
+  color: #e4e6ef;
 }
 
 .snippet-header {
-  /* padding: 20px 20px;*/
   display: flex;
-  gap: 5px;
+  gap: 6px;
+}
+
+.snippet-header input {
+  background-color: #13151f;
+  border: 1px solid #2a2e42;
+  border-radius: 5px;
+  color: #e4e6ef;
+  padding: 6px 8px;
+  flex-grow: 1;
+}
+
+.snippet-header input::placeholder {
+  color: #6b6f85;
 }
 
 .snippet-group-container {
-  /* padding: 50px 50px;*/
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  font-size: 15px;
+  gap: 8px;
+  font-size: 14px;
 }
 
 .snippet-group {
   display: flex;
+  align-items: center;
+  background-color: #13151f;
+  border: 1px solid #2a2e42;
+  border-radius: 5px;
+  padding: 6px 8px;
 }
 
 .snippet-group span {
+  flex-grow: 1;
   cursor: pointer;
+  color: #e4e6ef;
+}
+
+.snippet-group span:hover {
+  color: #4f6ef7;
 }
 
 .controls {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  /* padding: 20px 20px;*/
 }
 
 .utils {
@@ -143,14 +168,22 @@ function importGroups() {
   gap: 7px;
 }
 
-input, span {
-  flex-grow: 1;
+input, button {
+  border: 1px solid #2a2e42;
+  border-radius: 5px;
+  padding: 6px 8px;
+  font-size: 13px;
 }
 
-input, button {
-  border: 1px solid darkgray;
-  border-radius: 5px;
-  padding: 5px;
+button {
+  background-color: transparent;
+  color: #e4e6ef;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: #4f6ef7;
+  color: #4f6ef7;
 }
 
 .btn-util {
@@ -158,19 +191,22 @@ input, button {
 }
 
 .btn-close {
-  border: 1px solid darkgray;
-  border-radius: 4px;
   padding: 5px 9px;
-  background: transparent;
-  cursor: pointer;
   font-size: 13px;
 }
 
 .btn-create {
-  border: 1px solid darkgray;
-  border-radius: 4px;
-  padding: 6px 14px;
+  background-color: #4f6ef7;
+  border-color: #4f6ef7;
+  color: #ffffff;
+  padding: 8px 14px;
   font-size: 14px;
-  cursor: pointer;
+  font-weight: 500;
+}
+
+.btn-create:hover {
+  background-color: #3d5adb;
+  border-color: #3d5adb;
+  color: #ffffff;
 }
 </style>

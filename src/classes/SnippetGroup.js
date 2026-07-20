@@ -23,6 +23,10 @@ export class SnippetGroup {
         return this.__snippetsArray__;
     }
 
+    getSnippet(snippetId) {
+        return this.__snippetsArray__[snippetId];
+    }
+
     addSnippet(newSnippet) {
         if (newSnippet instanceof Snippet) {
             this.__snippetsArray__.push(newSnippet);

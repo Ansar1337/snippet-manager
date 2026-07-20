@@ -4,7 +4,8 @@ import SnippetsView from "./components/SnippetsView.vue";
 import SnippetContentView from "./components/SnippetContentView.vue";
 import {SnippetGroup} from "./classes/SnippetGroup.js";
 import {Snippet} from "./classes/Snippet.js";
-import {ref} from "vue";
+import {onBeforeMount, ref} from "vue";
+import {useTagsStore} from "../store/TagsStore.js";
 
 const tags1 = ["tag1", "tag2", "tag3"];
 
@@ -31,6 +32,17 @@ const snippetMock = [snippetGroup1, snippetGroup2];
 
 
 const snippetGroups = ref(snippetMock);
+
+const tagsStore = useTagsStore();
+
+onBeforeMount(() => {
+  for (let i = 0; i < snippetGroups.value.length; i++) {
+    for (let j = 0; j < snippetGroups.value[i].snippetsArray.length; j++) {
+      const tags = snippetGroups.value[i].snippetsArray[j].tags;
+      tags.forEach((tag) => tagsStore.addTag(tag));
+    }
+  }
+});
 /*
   0. Группы это обьекты. В каждой группе лежат снипетты
   1. Сниппеты это обьекты со свойствами (имя, тэги)
@@ -45,6 +57,8 @@ const snippetGroups = ref(snippetMock);
 </script>
 
 <template>
+  {{tagsStore.getTags()}}
+  <hr>
   <router-view v-model="snippetGroups"/>
 
 </template>

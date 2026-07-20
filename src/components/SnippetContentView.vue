@@ -1,24 +1,32 @@
 <script setup>
+
+import {computed} from "vue";
+
+const snippetGroups = defineModel();
+
+const props = defineProps(["snippetGroupId", "snippetId"]);
+
+const snippet = computed(() => snippetGroups.value?.[props.snippetGroupId]?.getSnippet(props.snippetId) ?? null);
+
 </script>
 
 <template>
+<!--  {{props}}-->
+  {{snippet}}
   <div class="snippet-container">
-
     <div class="snippet-info">
-      <span class="snippet-title">Сниппет N</span>
+      <span class="snippet-title">{{snippet.name}}</span>
 
       <div class="tag-section">
-        <select name="dropdown" class="tag-dropdown">dropdown тэгов
+        <select name="dropdown" class="tag-dropdown">
 
-          <option value="" selected>Выбрать тэг</option>
-          <option value="tag1">tag1</option>
-          <option value="tag2">tag2</option>
-          <option value="new">создать новый</option>
+          <option v-for="(item,key) in snippet.tags" :value="item" :key = key>{{ item }}</option>
+
 
         </select>
-    </div>
+      </div>
 
-<!--      <button class="btn-create-tag">создать новый</button>-->
+      <!--      <button class="btn-create-tag">создать новый</button>-->
     </div>
 
     <textarea class="snippet-content" placeholder="контент"></textarea>
