@@ -7,7 +7,7 @@ import {Snippet} from "./classes/Snippet.js";
 import {onBeforeMount, ref} from "vue";
 import {useTagsStore} from "../store/TagsStore.js";
 
-const tags1 = ["tag1", "tag2", "tag3"];
+const tags1 = ["tag1", "tag2", "tag3","tag4"];
 
 const snippet1 = new Snippet("snippet1", tags1, "content1");
 const snippet2 = new Snippet("snippet2", tags1, "content2");
@@ -57,6 +57,7 @@ onBeforeMount(() => {
 </script>
 
 <template>
+  All tags
   {{tagsStore.getTags()}}
   <hr>
   <router-view v-model="snippetGroups"/>

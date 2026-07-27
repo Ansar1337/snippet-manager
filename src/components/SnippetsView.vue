@@ -78,6 +78,7 @@ function toggleActiveTag(eventObject) {
     <div class="snippet-list">
 
       <div class="snippet-group" v-for="(item,key) in filteredSnippets" :key="key">
+        {{item.tags}}
         <div class="snippet-name-row">
           <span @click="router.push({name: 'Snippet Content View', params: {snippetGroupId:key, snippetId: key}})">{{
               item.name
