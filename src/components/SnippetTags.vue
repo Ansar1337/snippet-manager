@@ -6,11 +6,11 @@ import {useTagsStore} from "../../store/TagsStore.js";
 const tags = defineModel();
 
 const tagStore = useTagsStore();
-/*const props = defineProps(["availableTags"]);*/
 
 const searchQuery = ref("");
 const isPopupOpen = ref(false);
 
+const searchInput = ref(null);
 
 const filteredTags = computed(() => {
   const query = searchQuery.value.trim().toLowerCase();
@@ -35,6 +35,7 @@ function selectTag(tag) {
   }
   searchQuery.value = "";
   closePopup();
+  searchInput.value?.blur();
 }
 
 function removeTag(tag) {
@@ -57,6 +58,7 @@ function handleEnter() {
 
   searchQuery.value = "";
   closePopup();
+  searchInput.value?.blur();
 }
 
 function removeGlobalTag(tag) {
@@ -75,6 +77,7 @@ function removeGlobalTag(tag) {
 
     <div class="tag-search-wrapper">
       <input
+          ref="searchInput"
           type="text"
           class="tag-search-input"
           placeholder="добавить тег"
@@ -84,7 +87,7 @@ function removeGlobalTag(tag) {
           @keydown.enter="handleEnter"
       />
 
-      <div v-if="isPopupOpen" class="tag-popup">
+      <div v-if="isPopupOpen" class="tag-popup" @mousedown.prevent>
         <div
             v-for="tag in filteredTags"
             :key="tag"

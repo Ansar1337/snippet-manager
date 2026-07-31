@@ -17,12 +17,10 @@ const allTags = tagStore.getTags();
 </script>
 
 <template>
-  <!--  {{props}}-->
-  Snippet tags
-  {{ snippet.tags }}
+
   <div class="snippet-container">
     <div class="snippet-info">
-      <span class="snippet-title">{{ snippet.name }}</span>
+      <input class="snippet-title" v-model="snippet.name">
 
 
       <div class="tag-section">
@@ -30,7 +28,7 @@ const allTags = tagStore.getTags();
       </div>
     </div>
 
-    <textarea class="snippet-content" placeholder="контент"></textarea>
+    <textarea class="snippet-content" placeholder="контент" v-model="snippet.content"></textarea>
 
     <button class="btn-copy">Копировать</button>
 
@@ -58,11 +56,13 @@ const allTags = tagStore.getTags();
   border-radius: 4px;
   padding: 6px 14px;
   font-size: 14px;
+  flex-basis: 100%;
 }
 
 .snippet-info {
   display: flex;
   gap: 10px;
+  flex-wrap: wrap;
 }
 
 .snippet-content {

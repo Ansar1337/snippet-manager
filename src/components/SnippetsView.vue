@@ -59,38 +59,44 @@ function toggleActiveTag(eventObject) {
     activeTags.value.splice(index, 1);
   }
 }
+
 </script>
 
 <template>
+  <!--  1. Скрывать элементы, а не "удалять" при фильтрации для сохранения позиций элементов
+  2. Каким то образом сохранить соотвествия по позициям между элементами в исходном и отфильтрованном массиве-->
+
   <div class="group-container">
 
     <div class="group-header">
-      <span class="group-title">{{ group.name }}</span>
+      <input type="text" class="group-title" v-model="group.name">
       <input type="text" placeholder="search..." v-model="searchQuery">
       <button class="btn-close" @click="clearSearch">x</button>
     </div>
 
-    {{ activeTags }}
     <div class="tag-list-container">
       <div class="tag-item" v-for="tag in tagsStore.getTags()" @click="toggleActiveTag">{{ tag }}</div>
     </div>
 
     <div class="snippet-list">
-
-      <div class="snippet-group" v-for="(item,key) in filteredSnippets" :key="key">
-        {{item.tags}}
-        <div class="snippet-name-row">
-          <span @click="router.push({name: 'Snippet Content View', params: {snippetGroupId:key, snippetId: key}})">{{
-              item.name
-            }}</span>
-          <button class="btn-close" @click="deleteSnippet(item)">x</button>
+      <template v-for="(item, key) in group.snippetsArray" :key="key">
+        <div
+            class="snippet-group"
+            v-if="filteredSnippets.includes(item)"
+        >
+          <div class="snippet-name-row">
+        <span
+            @click="router.push({name: 'Snippet Content View', params: {snippetGroupId: props.snippetGroupId, snippetId: key }})">{{
+            item.name
+          }}</span>
+            <button class="btn-close" @click="deleteSnippet(item)">x</button>
+          </div>
+          <div class="snippet-tags">
+        <span class="tag" :class="{ 'tag-highlighted': activeTags.includes(tag) }" v-for="tag in item.tags"
+              :key="tag">{{ tag }}</span>
+          </div>
         </div>
-        <div class="snippet-tags">
-          <span class="tag" :class="{ 'tag-highlighted': activeTags.includes(tag) }" v-for="tag in item.tags"
-                :key="tag">{{ tag }}</span>
-        </div>
-      </div>
-
+      </template>
     </div>
 
     <button class="btn-create" @click="createSnippet">Create</button>
@@ -120,6 +126,7 @@ function toggleActiveTag(eventObject) {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-wrap: wrap;
 }
 
 .group-title {
@@ -197,6 +204,7 @@ function toggleActiveTag(eventObject) {
   display: flex;
   align-items: center;
   gap: 6px;
+  cursor: pointer;
 }
 
 .snippet-name-row span {
