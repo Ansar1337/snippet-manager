@@ -41,7 +41,7 @@ export class Snippet {
     exportData() {
         return {
             name: this.__name__,
-            tags: [...this.__tags__],
+            tags: this.__tags__,
             content: this.__content__
         };
     }

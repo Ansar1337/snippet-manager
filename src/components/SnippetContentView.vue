@@ -1,6 +1,9 @@
 <script setup>
 
 import {computed} from "vue";
+import SnippetTags from "./SnippetTags.vue";
+import router from "../router/router.js";
+import {useTagsStore} from "../../store/TagsStore.js";
 
 const snippetGroups = defineModel();
 
@@ -8,33 +11,29 @@ const props = defineProps(["snippetGroupId", "snippetId"]);
 
 const snippet = computed(() => snippetGroups.value?.[props.snippetGroupId]?.getSnippet(props.snippetId) ?? null);
 
+const tagStore = useTagsStore();
+
+const allTags = tagStore.getTags();
 </script>
 
 <template>
-<!--  {{props}}-->
-  {{snippet}}
+
   <div class="snippet-container">
     <div class="snippet-info">
-      <span class="snippet-title">{{snippet.name}}</span>
+      <input class="snippet-title" v-model="snippet.name">
+
 
       <div class="tag-section">
-        <select name="dropdown" class="tag-dropdown">
-
-          <option v-for="(item,key) in snippet.tags" :value="item" :key = key>{{ item }}</option>
-
-
-        </select>
+        <SnippetTags v-model="snippet.tags" :available-tags="allTags"/>
       </div>
-
-      <!--      <button class="btn-create-tag">создать новый</button>-->
     </div>
 
-    <textarea class="snippet-content" placeholder="контент"></textarea>
+    <textarea class="snippet-content" placeholder="контент" v-model="snippet.content"></textarea>
 
     <button class="btn-copy">Копировать</button>
 
     <div class="snippet-footer">
-      <button class="btn-back">Назад</button>
+      <button class="btn-back" @click="router.back()">Назад</button>
     </div>
 
   </div>
@@ -57,11 +56,13 @@ const snippet = computed(() => snippetGroups.value?.[props.snippetGroupId]?.getS
   border-radius: 4px;
   padding: 6px 14px;
   font-size: 14px;
+  flex-basis: 100%;
 }
 
 .snippet-info {
   display: flex;
   gap: 10px;
+  flex-wrap: wrap;
 }
 
 .snippet-content {
