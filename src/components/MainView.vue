@@ -71,7 +71,6 @@ function importGroups() {
 </script>
 
 <template>
-  {{ snippetGroups }}
 
   <div class="snippet-container">
 
