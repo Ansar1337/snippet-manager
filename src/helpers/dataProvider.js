@@ -8,7 +8,7 @@ function getMockData() {
     const group1 = [snippet1];
     const snippetGroup1 = new SnippetGroup("Group1", group1);
 
-    // Мока
+    // Mock data
     const snippetMock = [snippetGroup1];
 
     localStorage.setItem("snippetsData", JSON.stringify(snippetMock.map(g => g.exportData())));

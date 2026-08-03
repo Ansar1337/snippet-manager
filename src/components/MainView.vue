@@ -75,7 +75,7 @@ function importGroups() {
   <div class="snippet-container">
 
     <div class="snippet-header">
-      <input type="text" name="Поиск" placeholder="Поиск..." v-model="searchQuery">
+      <input type="text" name="search" placeholder="Search..." v-model="searchQuery">
 
       <button class="btn-close" @click="clearSearch">X</button>
     </div>
@@ -87,11 +87,11 @@ function importGroups() {
     </div>
 
     <div class="controls">
-      <button class="btn-create" @click="createSnippetGroup">Создать</button>
+      <button class="btn-create" @click="createSnippetGroup">Create</button>
 
       <div class="utils">
-        <button class="btn-util" @click="exportGroups">Экспорт</button>
-        <button class="btn-util" @click="importGroups">Импорт</button>
+        <button class="btn-util" @click="exportGroups">Export</button>
+        <button class="btn-util" @click="importGroups">Import</button>
       </div>
 
     </div>

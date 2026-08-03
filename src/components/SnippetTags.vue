@@ -80,7 +80,7 @@ function removeGlobalTag(tag) {
           ref="searchInput"
           type="text"
           class="tag-search-input"
-          placeholder="добавить тег"
+          placeholder="create tag"
           v-model="searchQuery"
           @focus="openPopup()"
           @blur = "closePopup()"
@@ -101,7 +101,7 @@ function removeGlobalTag(tag) {
 
 
         <div v-if="filteredTags.length === 0" class="tag-popup-empty">
-          Нажмите Enter чтобы создать новый тег
+          Press Enter key to add a tag
         </div>
       </div>
     </div>

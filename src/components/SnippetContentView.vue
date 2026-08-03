@@ -28,12 +28,12 @@ const allTags = tagStore.getTags();
       </div>
     </div>
 
-    <textarea class="snippet-content" placeholder="контент" v-model="snippet.content"></textarea>
+    <textarea class="snippet-content" placeholder="content" v-model="snippet.content"></textarea>
 
-    <button class="btn-copy">Копировать</button>
+    <button class="btn-copy">Copy</button>
 
     <div class="snippet-footer">
-      <button class="btn-back" @click="router.back()">Назад</button>
+      <button class="btn-back" @click="router.back()">Back</button>
     </div>
 
   </div>
